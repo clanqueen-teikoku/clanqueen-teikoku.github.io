@@ -938,10 +938,11 @@
   "date": "2026-10-05",
   "cat": "tieup",
   "title": "「WARNING!!」先行配信・『PSYREN -サイレン-』放送開始",
-  "note": "TOKYO MX ほかで放送スタート。MV は 10 月 12 日に公開。",
+  "note": "TOKYO MX ほかで放送スタート。MV は 10 月 12 日、メイキング映像は 11 月 6 日に公開。",
   "big": true,
   "videos": [
-   "WARNING!!"
+   "WARNING!!",
+   "extra:WARNING!!（Behind）"
   ],
   "x": "https://x.com/clan_queen_/status/2106761377331466596"
  },
@@ -976,6 +977,13 @@
   "cat": "live",
   "title": "「フレデリック UMIMOYASU 2026-2027 MOVE -mov.art-」に出演",
   "note": "東京都・Zepp Haneda (TOKYO)。",
+  "big": false
+ },
+ {
+  "date": "2026-11-07",
+  "cat": "media",
+  "title": "『CLAN QUEENのオールナイトニッポン0(ZERO)』生放送が決定",
+  "note": "11 月 14 日（土）27 時から 2 時間、ニッポン放送ほか全国ネットで 3 人が生放送を担当。リスナーの恋愛相談に生電話で乗る企画も予定。",
   "big": false
  },
  {
