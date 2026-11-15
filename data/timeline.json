@@ -987,6 +987,16 @@
   "big": false
  },
  {
+  "date": "2026-11-11",
+  "cat": "release",
+  "title": "シングル「WARNING!!」CD 発売",
+  "note": "『PSYREN -サイレン-』OP の新曲が CD に。完全生産限定盤は Blu-ray 付きで、Grand Hotel MONOPOLY Tour 東京公演の映像も収録。",
+  "big": true,
+  "videos": [
+   "WARNING!!"
+  ]
+ },
+ {
   "date": "2026-11-20",
   "cat": "live",
   "title": "「WONDERLIVET 2026」に出演",
