@@ -45,6 +45,8 @@ ERAS = [
 ]
 CAT_PAGES = [("release", "リリース"), ("live", "ライブ・ツアー"), ("tieup", "タイアップ・テレビ")]
 
+import views_page as VP  # 再生回数（data/views.json は ~/knowledge-os/raw/ado_x/fan_sites.py が毎朝書き出す）
+
 esc = html.escape
 MV = json.load(open(os.path.join(ROOT, "data", "mv.json"), encoding="utf-8"))
 MAGS = sorted(json.load(open(os.path.join(ROOT, "data", "magazines.json"), encoding="utf-8")), key=lambda e: e["date"])  # 公式 X・公式サイトで告知された雑誌・Web インタビュー
@@ -168,7 +170,7 @@ def mv_card(k):
         nico = f'<a class="nl" href="{nico_url(m["nico"])}" target="_blank" rel="noopener">ニコニコ動画でも見る →</a>'
     return (f'<div class="mvw"><a class="mv{" nc" if svc != "YouTube" else ""}" href="{href}" target="_blank" rel="noopener">'
             f'<span class="th"><img src="{src}" alt="" loading="lazy"><i>▶</i></span>'
-            f'<span class="mt">{esc(m["title"])}<small>{where(m, svc)}</small></span></a>{nico}</div>')
+            f'<span class="mt">{esc(m["title"])}<small>{where(m, svc)}</small>{VP.vline(m)}</span></a>{nico}</div>')
 
 
 TIEUP = {k: v for k, v in json.load(open(os.path.join(ROOT, "data", "tieup_videos.json"), encoding="utf-8")).items() if not k.startswith("_")}
@@ -262,7 +264,7 @@ def timeline(events, by_year=True):
 YEARS = sorted({e["date"][:4] for e in T})
 
 NAV = [("index.html", "帝国トップ"), ("timeline.html", "全部の年表"), ("wic.html", "WARS iN CLOSET"),
-       ("release.html", "リリース"), ("live.html", "ライブ"), ("tieup.html", "タイアップ"), ("mv.html", "MV"),
+       ("release.html", "リリース"), ("live.html", "ライブ"), ("tieup.html", "タイアップ"), ("mv.html", "MV"), ("views.html", "再生回数"),
        ("setlists.html", "セットリスト"), ("magazines.html", "雑誌インタビュー"), ("x.html", "公式Xまとめ"), ("schedule.html", "これからの予定"), ("about.html", "この帝国について")]
 
 CSS = """
@@ -378,12 +380,16 @@ footer{background:var(--hd);color:#c8cde0;font-size:13px;text-align:center;paddi
 """
 
 
+CSS += VP.CSS
+
+
 def sidebar():
     eras = "".join(f'<li><a href="{{R}}era/{e[0]}.html">{e[1]}</a></li>' for e in ERAS)
     years = "".join(f'<li><a href="{{R}}year/{y}.html">{y}年</a></li>' for y in YEARS)
     return f"""<aside class="side">
 <div class="box"><h2>👑 この帝国について</h2><p class="note">CLAN QUEEN の歩みを、前身バンドの時代から今まで、あなたと一緒にたどれる<b>非公式</b>の年表サイトです。ファンがこっそりつくり、毎月のできごとごとに書き足していきます。公式とは関係ありません。</p></div>
 <div class="box"><h2>🚪 WARS iN CLOSET</h2><p class="note">CLAN QUEEN の原点を、6 本の MV でたどれます。</p><ul><li><a href="{{R}}wic.html">WARS iN CLOSET の部屋（{sum(1 for k in MV if k.startswith("wic:"))} 曲）</a></li></ul></div>
+<div class="box"><h2>▶ 再生回数</h2><p class="note">帝国に響いた回数を、毎朝記録しています。</p><ul><li><a href="{{R}}views.html">再生回数の記録</a></li></ul></div>
 <div class="box"><h2>🎸 セットリスト</h2><p class="note">あの日のライブの曲順を、もう一度たどれます。</p><ul><li><a href="{{R}}setlists.html">セットリスト まとめ（{len(SETLISTS)} 公演）</a></li></ul></div>
 <div class="box"><h2>📚 雑誌インタビュー</h2><p class="note">3 人の言葉に、誌面や Web でも触れられます。</p><ul><li><a href="{{R}}magazines.html">雑誌インタビュー まとめ（{len(MAGS)} 件）</a></li></ul></div>
 <div class="box"><h2>🐦 公式Xまとめ</h2><p class="note">節目の瞬間を、公式の言葉でふり返れます。</p><ul><li><a href="{{R}}x.html">公式Xまとめ（{sum(1 for e in T if e.get("x"))} 件）</a></li></ul></div>
@@ -589,7 +595,7 @@ def build():
         href, src, svc = link_of(m)
         by = f'<small style="display:block;font-weight:400;color:var(--sub)">{esc(m["by"])}</small>' if m.get("by") else ""
         d = f'<small style="color:var(--sub);font-size:12px">{fmt(m["yt_date"])}</small>' if m.get("yt_date") else ""
-        return f'<div><a href="{href}" target="_blank" rel="noopener"><img src="{src}" alt="" loading="lazy">{esc(m["title"])}</a>{by}{d}</div>'
+        return f'<div><a href="{href}" target="_blank" rel="noopener"><img src="{src}" alt="" loading="lazy">{esc(m["title"])}</a>{by}{d}{VP.vline(m)}</div>'
     for kind, lead in [("オリジナル", "オリジナル曲の MV・リリックビデオ"), ("ライブ映像", "公式のライブ映像"), ("メイキング・特別映像", "メイキング・コンセプトフィルム"),
                        ("feat", "コラボ・客演（各アーティストの公式動画）"), ("WARS iN CLOSET", "前身 WARS iN CLOSET の MV"), ("タイアップ", "タイアップ先の公式映像")]:
         ms = sorted((m for m in MV.values() if m["kind"] == kind), key=lambda m: m.get("yt_date", ""))
@@ -599,13 +605,21 @@ def build():
          '<section><h1>MV ギャラリー</h1><p class="lead">メンバー自身が監督・編集・グラフィックまで手がける CLAN QUEEN の映像の世界を、まとめて楽しめます。サムネイルを押すと、YouTube（CLAN QUEEN 公式チャンネル・各アーティスト公式）で動画が開きます。公開された順に並べています。あなたのお気に入りの MV は、どれですか？</p></section>' + "".join(sec),
          crumb=["MV ギャラリー"])
 
+    # 再生回数
+    if VP.VIEWS["yt"]:
+        vb, vn = VP.body([(re.sub(r"^[a-z]+:", "", k), m.get("by") or m["kind"], m["kind"], m) for k, m in MV.items() if m["kind"] != "タイアップ"],
+                         [("オリジナル", "オリジナル"), ("feat", "コラボ・客演"), ("ライブ映像", "ライブ映像"), ("WARS iN CLOSET", "WARS iN CLOSET"), ("メイキング・特別映像", "メイキング")],
+                         "帝国に響いた歌声を、数字でもたどれます。CLAN QUEEN の MV・コラボ・ライブ映像と、前身 WARS iN CLOSET の MV、あわせて {n} 本の YouTube の再生回数です。映像まで自分たちの手でつくる 3 人に、感謝を込めて。",
+                         "動画 1 本ずつの回数で、同じ曲の別の動画は足していません。", "あなたがいちばん多く再生した一曲は、どれですか？", fmt(VP.VIEWS["date"]))
+        page("views.html", "再生回数の記録", f"CLAN QUEEN の MV・コラボ・ライブ映像 {vn} 本の YouTube の再生回数を、毎朝の数字で並べました。", vb, crumb=["再生回数の記録"])
+
     # WARS iN CLOSET の部屋
     cov = sorted([(k, m) for k, m in MV.items() if k.startswith("wic:")], key=lambda x: x[1]["yt_date"])
     cards = []
     for k, m in cov:
         first = ' <span class="tag">はじめての MV</span>' if (k, m) == cov[0] else ""
         cards.append(f'<div class="c"><a href="{watch(m["id"])}" target="_blank" rel="noopener"><img src="{thumb_url(m["id"])}" alt="" loading="lazy"></a><div class="b"><b>{esc(k[4:])}{first}</b>'
-                     f'<span class="d">{fmt(m["yt_date"])} 公開</span><div class="ln"><a class="y" href="{watch(m["id"])}" target="_blank" rel="noopener">YouTube で見る</a></div></div></div>')
+                     f'<span class="d">{fmt(m["yt_date"])} 公開</span>{VP.vline(m)}<div class="ln"><a class="y" href="{watch(m["id"])}" target="_blank" rel="noopener">YouTube で見る</a></div></div></div>')
     wev = [x for x in T if x["cat"] == "wic" or era_of(x["date"]) == ERAS[0]]
     page("wic.html", "WARS iN CLOSET の部屋", f"CLAN QUEEN の前身バンド WARS iN CLOSET の MV {len(cov)} 本と、始動までの歩みをまとめました。",
          f'''<section><h1>WARS iN CLOSET の部屋</h1><p class="lead">CLAN QUEEN の原点に、あなたも一緒に立ち会えます。2020年に AOi さんとマイさんが結成した前身バンド WARS iN CLOSET が、YouTube に残した MV を公開順に並べました。この 6 曲は 2024年の EP『TOYS』で、いまの CLAN QUEEN の音で録り直されています。あなたは、どの曲が『TOYS』でいちばん化けたと思いますか？</p>
