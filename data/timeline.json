@@ -1025,11 +1025,32 @@
   "big": false
  },
  {
+  "date": "2026-12-14",
+  "cat": "milestone",
+  "title": "「CLAN QUEENから皆さまへ」ビジュアル刷新の表明",
+  "note": "メジャー移籍の年を経て、世界をさらに広げるためにビジュアルを変えていくという公式メッセージ。",
+  "big": false
+ },
+ {
+  "date": "2026-12-18",
+  "cat": "live",
+  "title": "2027年10月に横浜アリーナ単独公演が決定",
+  "note": "「MIDNIGHT PARK」を 10 月 17 日に開催。横浜アリーナでの単独公演は初。ホールツアー 2027 のタイトルも「PARADE OF SECRETS」と発表。",
+  "big": true
+ },
+ {
   "date": "2026-12-18",
   "cat": "live",
   "title": "『CLAN QUEEN ONEMAN LIVE 2026「Secret Empire」』",
   "note": "東京都・ガーデンシアター。東京ガーデンシアターでの、過去最大規模のワンマン。",
   "big": true
+ },
+ {
+  "date": "2026-12-19",
+  "cat": "release",
+  "title": "新曲「神様々」配信リリース",
+  "note": "12 月 18 日の東京ガーデンシアター公演で初披露された曲を、翌 0 時に配信。",
+  "big": false
  },
  {
   "date": "2026-12-20",
@@ -1062,9 +1083,9 @@
  {
   "date": "2027-04-11",
   "cat": "live",
-  "title": "『CLAN QUEEN HALL TOUR 2027』",
-  "note": "初のホールツアー。福岡から SGC HALL ARIAKE まで全 5 か所。",
-  "big": true,
+  "title": "「CLAN QUEEN HALL TOUR 2027 「PARADE OF SECRETS」」に出演",
+  "note": "",
+  "big": false,
   "shows": [
    {
     "date": "2027-04-11",
@@ -1092,5 +1113,12 @@
     "venue": "SGC HALL ARIAKE"
    }
   ]
+ },
+ {
+  "date": "2027-10-17",
+  "cat": "live",
+  "title": "「CLAN QUEEN ONEMAN LIVE 2027 「MIDNIGHT PARK」」に出演",
+  "note": "神奈川県・横浜アリーナ。",
+  "big": false
  }
 ]
